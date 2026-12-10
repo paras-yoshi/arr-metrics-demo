@@ -1,0 +1,6 @@
+product_type,is_recurring,rationale
+platform,true,Committed annual subscription
+seat_addon,true,Committed subscription add-on
+data_pack,true,Committed subscription add-on
+credits,false,Treated as consumption (assumption to confirm with Finance)
+professional_services,false,One-off delivery work

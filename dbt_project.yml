@@ -1,0 +1,15 @@
+name: arr_demo
+version: '1.0'
+profile: arr_demo
+
+vars:
+  as_of_month: '2026-11-01'   # last closed month
+
+models:
+  arr_demo:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table

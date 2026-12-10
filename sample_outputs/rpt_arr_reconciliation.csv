@@ -1,0 +1,7 @@
+step,item,amount_usd
+1,Sales view: everything signed and not expired,7698000.0
+2,Remove: signed but not yet started,-414000.0
+3,Finance view: revenue run-rate of everything live,7284000.0
+4,Remove: one-off professional services,-384000.0
+5,Remove: consumption credits,-132000.0
+6,Governed ARR: live recurring subscriptions,6768000.0

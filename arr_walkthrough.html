@@ -1,0 +1,371 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARR: one governed definition</title>
+<style>
+:root{--ink:#1b2433;--mute:#5f6b7d;--line:#dde2ea;--bg:#f4f6f9;--card:#fff;--navy:#14284b;--blue:#2f5d9e;--steel:#7b93b5;--slate:#9aa5b5;--gov:#1f7a64;--neg:#b4443c}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
+section{max-width:1040px;margin:0 auto;padding:44px 24px 8px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+h2{font-size:22px;margin:0 0 4px;font-weight:600;color:var(--navy)}
+.sub{color:var(--mute);margin:0 0 20px}
+.hero{background:var(--navy);color:#fff}
+.hero>div{max-width:1040px;margin:0 auto;padding:48px 24px 52px}
+.hero .eyebrow{color:#9db6dd}
+.hero h1{font-size:34px;line-height:1.2;margin:0 0 6px;font-weight:600}
+.hero p{margin:0 0 32px;color:#b8c4d9;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.kpi{border:1px solid rgba(255,255,255,.2);border-top:4px solid #f0b429;border-radius:8px;padding:18px 22px}
+.kpi small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#b8c4d9}
+.kpi b{display:block;font-size:32px;margin-top:2px;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi.gov{background:#fff;color:var(--navy);border-color:#fff;border-top-color:#2bb28f}.kpi.gov small{color:var(--gov);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px}
+/* waterfall */
+.wf{display:grid;grid-template-columns:240px 1fr 90px;gap:12px 16px;align-items:center}
+.wf .n{font-size:14px}.wf .n small{color:var(--mute)}
+.wf .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.track{height:24px;position:relative;background:#eef1f5;border-radius:4px}
+.bar{position:absolute;top:0;bottom:0;border-radius:4px}
+.neg{color:var(--neg)}
+/* definition */
+.def{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
+.def .card{padding:18px 20px}.def h3{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.def .in{border-top:3px solid var(--gov)}.def .in h3{color:var(--gov)}
+.def .out{border-top:3px solid var(--slate)}.def .out h3{color:var(--mute)}
+.def ul{margin:0;padding-left:18px;color:var(--ink)}
+.status{display:inline-block;padding:2px 10px;border:1px solid var(--line);background:#fff;border-radius:4px;font-size:12px;color:var(--mute);margin-bottom:10px}
+/* bridge */
+.chart{display:flex;align-items:flex-end;gap:18px;height:220px;border-bottom:1px solid var(--slate)}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.col .top{font-size:12px;font-weight:600;margin-bottom:4px;color:var(--navy);font-variant-numeric:tabular-nums}
+.col .b{width:100%;max-width:84px;border-radius:3px 3px 0 0;background:linear-gradient(#5b8bd0,#2f5d9e)}
+.col .b.last{background:linear-gradient(#2bb28f,#1f7a64)}
+.labels{display:flex;gap:18px;padding-top:6px}.labels div{flex:1;text-align:center;font-size:13px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:22px;font-variant-numeric:tabular-nums}
+td,th{padding:8px;text-align:right;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
+th{color:var(--mute);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--slate)}
+.p{color:var(--gov)}.m{color:var(--neg)}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 26px}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:8px;padding:16px;box-shadow:0 1px 2px rgba(20,40,75,.06)}
+.step .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.step .ico{width:44px;height:44px;border-radius:10px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);display:grid;place-items:center}
+.step .ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.step .num{font-size:11px;font-weight:700;color:#fff;background:var(--c);border-radius:99px;padding:2px 10px;letter-spacing:.06em}
+.layer{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.step h3{margin:2px 0 0;font-size:16px;color:var(--navy)}
+.step code{font-size:12px;background:color-mix(in srgb,var(--c) 10%,#fff);padding:1px 6px;border-radius:4px;color:var(--c)}
+.step p{margin:8px 0 0;color:var(--mute);font-size:13.5px}
+.step:not(:nth-child(4n)):not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;width:8px;height:8px;border-top:2px solid var(--slate);border-right:2px solid var(--slate);transform:translateY(-50%) rotate(45deg)}
+details{margin-top:24px}summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px}
+pre{background:#101a2e;color:#dbe3f0;padding:14px 16px;border-radius:6px;overflow-x:auto;font-size:12.5px;margin:10px 0 0}
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.next .card{padding:18px 20px;border-left:4px solid var(--c)}.next b{color:var(--navy)}.next p{margin:0;font-size:14px;color:var(--mute)}
+footer{max-width:1040px;margin:0 auto;padding:32px 24px 48px;color:var(--mute);font-size:12px}
+@media(max-width:800px){.kpis,.def,.next{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.step::after{display:none!important}.wf{grid-template-columns:1fr 80px}.wf .track{grid-column:1/-1;order:3}}
+@media print{body{background:#fff}section{padding-top:24px}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* step pop-up */
+.step{cursor:pointer;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
+.step:hover,.step:focus-visible{box-shadow:0 8px 22px rgba(20,40,75,.16);transform:translateY(-2px)}
+.step:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.step .more{margin-top:auto;padding-top:12px;font-size:12.5px;font-weight:600;color:var(--c)}
+dialog{width:min(900px,94vw);max-height:86vh;padding:0;border:0;border-radius:10px;color:var(--ink);box-shadow:0 24px 70px rgba(10,20,40,.4)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(16,26,46,.6)}
+body:has(dialog[open]){overflow:hidden}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 22px 10px}
+.dh h3{margin:0;font-size:18px;color:var(--navy)}
+.close{border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--mute)}
+.tabs{display:flex;gap:4px;padding:0 22px;border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;font-size:14px;font-weight:600;color:var(--mute);background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--blue);border-bottom-color:var(--blue)}
+.db{overflow:auto;padding:4px 22px 22px}
+.db .lbl{margin:16px 0 6px;font-size:13.5px;color:var(--mute)}
+.db table{margin-top:0;white-space:nowrap}
+.scroll{overflow-x:auto}
+</style>
+
+<div class="hero"><div>
+<div class="eyebrow">ARR governance &middot; November 2026</div>
+<h1>One month, three ARR numbers</h1>
+<p>Why Sales, Finance and the governed definition disagree, and how we settle it.</p>
+<p style="margin:-20px 0 28px;font-size:13.5px">Paras Joshi. A small dbt demo. All data is synthetic. It does not describe any real company.</p>
+<div class="kpis">
+<div class="kpi"><small>Sales view</small><b>$7.70M</b></div>
+<div class="kpi"><small>Finance run-rate</small><b>$7.28M</b></div>
+<div class="kpi gov"><small>Governed ARR</small><b>$6.77M</b></div>
+</div></div></div>
+
+<section>
+<div class="eyebrow">Reconciliation</div>
+<h2>Why they differ</h2><p class="sub">Each step removes revenue that is not a live, recurring subscription.</p>
+<div class="card"><div class="wf">
+<div class="n">Sales view<br><small>Signed and not expired</small></div><div class="track"><div class="bar" style="left:0;width:100%;background:var(--slate)"></div></div><div class="v">$7,698k</div>
+<div class="n">Signed, not yet started</div><div class="track"><div class="bar" style="left:94.6%;width:5.4%;background:var(--neg)"></div></div><div class="v neg">&minus;$414k</div>
+<div class="n">Finance view<br><small>Run-rate of everything live</small></div><div class="track"><div class="bar" style="left:0;width:94.6%;background:var(--steel)"></div></div><div class="v">$7,284k</div>
+<div class="n">One-off professional services</div><div class="track"><div class="bar" style="left:89.6%;width:5%;background:var(--neg)"></div></div><div class="v neg">&minus;$384k</div>
+<div class="n">Consumption credits</div><div class="track"><div class="bar" style="left:87.9%;width:1.7%;background:var(--neg)"></div></div><div class="v neg">&minus;$132k</div>
+<div class="n"><b>Governed ARR</b><br><small>Live recurring subscriptions</small></div><div class="track"><div class="bar" style="left:0;width:87.9%;background:var(--gov)"></div></div><div class="v">$6,768k</div>
+</div></div>
+</section>
+
+<section>
+<div class="eyebrow">Definition</div>
+<h2>What counts as ARR</h2><p class="sub">The annualised value of recurring subscription lines that are live in the month.</p>
+<span class="status">Proposed &mdash; to be agreed with Finance</span>
+<div class="def">
+<div class="card in"><h3>Included</h3><ul><li>Platform</li><li>Seat add-ons</li><li>Data packs</li></ul></div>
+<div class="card out"><h3>Reported separately</h3><ul><li>Credits</li><li>Professional services</li></ul></div>
+<div class="card out"><h3>Not yet live</h3><ul><li>Signed, not started</li></ul></div>
+</div></section>
+
+<section>
+<div class="eyebrow">Approach</div>
+<h2>How the solution is built</h2><p class="sub">Seven steps, from raw contract lines to a tested, reconciled number. Click a step to see its code and data.</p>
+<div class="flow">
+<div class="step" role="button" tabindex="0" aria-haspopup="dialog" style="--c:#5b6b82"><div class="hd"><div class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></div><div class="num">STEP 1</div></div><span class="layer">Seeds</span><h3>Load raw data</h3><p>Contract lines and a product-type list, the one place the rule lives.</p><span class="more">View details &rarr;</span></div>
+<div class="step" role="button" tabindex="0" aria-haspopup="dialog" style="--c:#0e8aa6"><div class="hd"><div class="ico"><svg viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.5 10 19 14 21 14 12.5 22 3"/></svg></div><div class="num">STEP 2</div></div><span class="layer">Staging</span><h3>Clean it</h3><p><code>stg_contract_lines</code> &mdash; typed columns, one row per line.</p><span class="more">View details &rarr;</span></div>
+<div class="step" role="button" tabindex="0" aria-haspopup="dialog" style="--c:#5b5bd6"><div class="hd"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></div><div class="num">STEP 3</div></div><span class="layer">Intermediate</span><h3>Apply the rule</h3><p><code>int_contract_lines</code> &mdash; annualise and flag recurring.</p><span class="more">View details &rarr;</span></div>
+<div class="step" role="button" tabindex="0" aria-haspopup="dialog" style="--c:#2f5d9e"><div class="hd"><div class="ico"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div><div class="num">STEP 4</div></div><span class="layer">Marts</span><h3>Calculate ARR</h3><p><code>fct_arr_monthly</code> &mdash; live recurring lines; zero months kept so churn shows.</p><span class="more">View details &rarr;</span></div>
+<div class="step" role="button" tabindex="0" aria-haspopup="dialog" style="--c:#d98a0b"><div class="hd"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/></svg></div><div class="num">STEP 5</div></div><span class="layer">Marts</span><h3>Explain movement</h3><p><code>fct_arr_bridge</code> &mdash; new, expansion, contraction, churn.</p><span class="more">View details &rarr;</span></div>
+<div class="step" role="button" tabindex="0" aria-haspopup="dialog" style="--c:#c2417a"><div class="hd"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M3 7h18M5 7l-3 8a4 4 0 0 0 6 0zM19 7l-3 8a4 4 0 0 0 6 0z"/></svg></div><div class="num">STEP 6</div></div><span class="layer">Reports</span><h3>Reconcile old numbers</h3><p><code>rpt_arr_reconciliation</code> &mdash; Sales to Finance to governed.</p><span class="more">View details &rarr;</span></div>
+<div class="step" role="button" tabindex="0" aria-haspopup="dialog" style="--c:#1f7a64"><div class="hd"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div><div class="num">STEP 7</div></div><span class="layer">Tests</span><h3>Test it</h3><p>Keys, types, dates, duplicates. Bridge and reconciliation must tie out.</p><span class="more">View details &rarr;</span></div>
+</div>
+
+<details class="card"><summary>Code excerpts (trimmed from the real models)</summary>
+<pre>-- Step 3 · int_contract_lines
+select l.*, p.is_recurring,
+       l.contract_value_usd * 12.0 / (months_in_contract) as annualised_value_usd
+from {{ ref('stg_contract_lines') }} as l
+left join {{ ref('product_types') }} as p
+    on l.product_type = p.product_type</pre>
+<pre>-- Step 4 · fct_arr_monthly: a line is live if it has started and not yet ended
+select m.month_start, l.account_id, sum(l.annualised_value_usd) as arr_usd
+from {{ ref('int_months') }} as m
+inner join {{ ref('int_contract_lines') }} as l
+    on  l.is_recurring
+    and l.start_date &lt;= m.month_start
+    and l.end_date   &gt;= m.month_start
+group by 1, 2</pre>
+<pre>-- Step 7 · assert_bridge_ties_out.sql (any returned row = failure)
+select * from {{ ref('fct_arr_bridge') }}
+where abs(opening_arr_usd + new_arr_usd + expansion_arr_usd + contraction_arr_usd
+          + churned_arr_usd - closing_arr_usd) &gt; 0.01</pre>
+</details>
+</section>
+
+<section>
+<div class="eyebrow">Next steps</div>
+<h2>What I would do next in a real setting</h2><p class="sub"></p>
+<div class="next">
+<div class="card" style="--c:#c2417a"><b>Confirm with Finance</b><p>Credits, ramps, early renewals, currency.</p></div>
+<div class="card" style="--c:#5b5bd6"><b>Expose via semantic layer</b><p>Tableau and Hex use the same metric.</p></div>
+<div class="card" style="--c:#0e8aa6"><b>Run on Snowflake</b><p>CI, freshness checks, an owner per metric.</p></div>
+</div></section>
+<footer>Governed ARR = live recurring subscription lines, annualised. Figures in USD.</footer>
+<dialog id="pop" aria-labelledby="pop-title">
+<div class="dh"><h3 id="pop-title"></h3><button class="close" aria-label="Close">&times;</button></div>
+<div class="tabs" role="tablist"></div>
+<div class="db"></div>
+</dialog>
+<template id="step-1" data-title="Step 1 &middot; Load raw data"><div class="pane" data-tab="Sample data"><p class="lbl"><code>seeds/raw_contract_lines.csv</code>, first 8 rows (synthetic data)</p><div class="scroll"><table><tr><th>line_id</th><th>account_id</th><th>product_type</th><th>booked_date</th><th>start_date</th><th>end_date</th><th>contract_value_usd</th></tr><tr><td>L0001</td><td>A001</td><td>platform</td><td>2025-03-25</td><td>2025-04-01</td><td>2026-03-31</td><td>48000</td></tr><tr><td>L0002</td><td>A001</td><td>seat_addon</td><td>2025-03-10</td><td>2025-04-01</td><td>2026-03-31</td><td>18000</td></tr><tr><td>L0003</td><td>A001</td><td>data_pack</td><td>2025-03-11</td><td>2025-04-01</td><td>2026-03-31</td><td>6000</td></tr><tr><td>L0004</td><td>A001</td><td>credits</td><td>2025-03-14</td><td>2025-04-01</td><td>2025-09-30</td><td>12000</td></tr><tr><td>L0005</td><td>A002</td><td>platform</td><td>2024-07-24</td><td>2024-08-01</td><td>2025-07-31</td><td>102000</td></tr><tr><td>L0006</td><td>A002</td><td>platform</td><td>2025-07-09</td><td>2025-08-01</td><td>2026-07-31</td><td>96000</td></tr><tr><td>L0007</td><td>A002</td><td>credits</td><td>2025-08-10</td><td>2025-09-01</td><td>2026-02-28</td><td>6000</td></tr><tr><td>L0008</td><td>A002</td><td>platform</td><td>2026-07-18</td><td>2026-08-01</td><td>2027-07-31</td><td>96000</td></tr></table></div><p class="lbl"><code>seeds/product_types.csv</code>, the one place the rule lives</p><div class="scroll"><table><tr><th>product_type</th><th>is_recurring</th><th>rationale</th></tr><tr><td>platform</td><td>true</td><td>Committed annual subscription</td></tr><tr><td>seat_addon</td><td>true</td><td>Committed subscription add-on</td></tr><tr><td>data_pack</td><td>true</td><td>Committed subscription add-on</td></tr><tr><td>credits</td><td>false</td><td>Treated as consumption (assumption to confirm with Finance)</td></tr><tr><td>professional_services</td><td>false</td><td>One-off delivery work</td></tr></table></div></div><div class="pane" data-tab="Code"><p class="lbl"><code>scripts/make_data.py</code></p><pre>"""Writes SYNTHETIC contract lines to seeds/raw_contract_lines.csv. No real company data."""
+import csv, random
+from datetime import date, timedelta
+
+random.seed(7)
+
+def add_months(d, n):
+    y, m = divmod(d.month - 1 + n, 12)
+    return date(d.year + y, m + 1, 1)
+
+LAST_BOOKING = date(2026, 11, 30)
+rows = []
+
+def line(account, product, start, months, value, booked=None):
+    booked = booked or start - timedelta(days=random.randint(5, 25))
+    if booked &gt; LAST_BOOKING:
+        return
+    rows.append([f"L{len(rows)+1:04d}", f"A{account:03d}", product, booked,
+                 start, add_months(start, months) - timedelta(days=1), value])
+
+for acc in range(1, 81):
+    start = add_months(date(2024, 6, 1), random.randint(0, 28))
+    platform = random.randrange(24000, 120001, 6000)
+    seats = random.choice([0, 6000, 12000, 18000])
+    if random.random() &lt; 0.6:
+        line(acc, "professional_services", start, 3, random.choice([9000, 15000, 24000]))
+    while start &lt;= date(2027, 1, 1):
+        line(acc, "platform", start, 12, platform)
+        if seats:
+            line(acc, "seat_addon", start, 12, seats)
+        if random.random() &lt; 0.35:
+            line(acc, "data_pack", start, 12, random.choice([6000, 12000]))
+        if random.random() &lt; 0.4:
+            line(acc, "credits", add_months(start, random.randint(0, 6)), 6, random.choice([6000, 12000, 18000]))
+        start = add_months(start, 12)
+        outcome = random.random()
+        if outcome &lt; 0.12:      # churn at renewal
+            break
+        if outcome &lt; 0.45:      # expansion
+            platform += random.choice([6000, 12000, 24000])
+            seats += random.choice([0, 6000])
+        elif outcome &lt; 0.60:    # contraction
+            platform = max(18000, platform - random.choice([6000, 12000]))
+            seats = max(0, seats - 6000)
+
+with open("seeds/raw_contract_lines.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["line_id", "account_id", "product_type", "booked_date",
+                "start_date", "end_date", "contract_value_usd"])
+    w.writerows(rows)
+print(len(rows), "synthetic contract lines")</pre></div></template>
+<template id="step-2" data-title="Step 2 &middot; Clean it"><div class="pane" data-tab="Code"><p class="lbl"><code>models/staging/stg_contract_lines.sql</code></p><pre>-- One row per contract line, typed and renamed. Business rules live downstream.
+select
+    line_id,
+    account_id,
+    product_type,
+    cast(booked_date as date)        as booked_date,
+    cast(start_date as date)         as start_date,
+    cast(end_date as date)           as end_date,
+    cast(contract_value_usd as numeric(18, 2)) as contract_value_usd
+from {{ ref('raw_contract_lines') }}</pre></div><div class="pane" data-tab="Sample output"><p class="lbl"><code>stg_contract_lines</code>, account A001</p><div class="scroll"><table><tr><th>line_id</th><th>account_id</th><th>product_type</th><th>booked_date</th><th>start_date</th><th>end_date</th><th>contract_value_usd</th></tr><tr><td>L0001</td><td>A001</td><td>platform</td><td>2025-03-25</td><td>2025-04-01</td><td>2026-03-31</td><td>$48,000</td></tr><tr><td>L0002</td><td>A001</td><td>seat_addon</td><td>2025-03-10</td><td>2025-04-01</td><td>2026-03-31</td><td>$18,000</td></tr><tr><td>L0003</td><td>A001</td><td>data_pack</td><td>2025-03-11</td><td>2025-04-01</td><td>2026-03-31</td><td>$6,000</td></tr><tr><td>L0004</td><td>A001</td><td>credits</td><td>2025-03-14</td><td>2025-04-01</td><td>2025-09-30</td><td>$12,000</td></tr></table></div></div></template>
+<template id="step-3" data-title="Step 3 &middot; Apply the rule"><div class="pane" data-tab="Code"><p class="lbl"><code>models/intermediate/int_contract_lines.sql</code></p><pre>-- Adds the annualised value and the single "is this recurring?" flag.
+select
+    l.*,
+    p.is_recurring,
+    l.contract_value_usd * 12.0
+        / ({{ dbt.datediff('l.start_date', 'l.end_date', 'month') }} + 1) as annualised_value_usd
+from {{ ref('stg_contract_lines') }} as l
+left join {{ ref('product_types') }} as p
+    on l.product_type = p.product_type</pre></div><div class="pane" data-tab="Sample output"><p class="lbl"><code>int_contract_lines</code>, account A001. The 6-month credits line is annualised to twice its value but flagged not recurring.</p><div class="scroll"><table><tr><th>line_id</th><th>product_type</th><th>start_date</th><th>end_date</th><th>contract_value_usd</th><th>is_recurring</th><th>annualised_value</th></tr><tr><td>L0001</td><td>platform</td><td>2025-04-01</td><td>2026-03-31</td><td>$48,000</td><td>true</td><td>$48,000</td></tr><tr><td>L0002</td><td>seat_addon</td><td>2025-04-01</td><td>2026-03-31</td><td>$18,000</td><td>true</td><td>$18,000</td></tr><tr><td>L0003</td><td>data_pack</td><td>2025-04-01</td><td>2026-03-31</td><td>$6,000</td><td>true</td><td>$6,000</td></tr><tr><td>L0004</td><td>credits</td><td>2025-04-01</td><td>2025-09-30</td><td>$12,000</td><td>false</td><td>$24,000</td></tr></table></div></div></template>
+<template id="step-4" data-title="Step 4 &middot; Calculate ARR"><div class="pane" data-tab="Code"><p class="lbl"><code>models/marts/fct_arr_monthly.sql</code></p><pre>-- THE governed definition: annualised value of RECURRING lines that are LIVE in the month.
+-- One row per account per month, including zeros so churn is visible.
+with accounts as (
+    select distinct account_id from {{ ref('int_contract_lines') }}
+),
+live as (
+    select m.month_start, l.account_id, sum(l.annualised_value_usd) as arr_usd
+    from {{ ref('int_months') }} as m
+    inner join {{ ref('int_contract_lines') }} as l
+        on  l.is_recurring
+        and l.start_date &lt;= m.month_start
+        and l.end_date   &gt;= m.month_start
+    group by 1, 2
+)
+select
+    m.month_start,
+    a.account_id,
+    coalesce(live.arr_usd, 0) as arr_usd
+from {{ ref('int_months') }} as m
+cross join accounts as a
+left join live
+    on live.month_start = m.month_start and live.account_id = a.account_id</pre><p class="lbl"><code>models/intermediate/int_months.sql</code></p><pre>-- Month calendar up to the last closed month.
+with recursive months as (
+    select cast('2025-01-01' as date) as month_start
+    union all
+    select cast({{ dbt.dateadd('month', 1, 'month_start') }} as date)
+    from months
+    where month_start &lt; cast('{{ var("as_of_month") }}' as date)
+)
+select month_start from months</pre></div><div class="pane" data-tab="Sample output"><p class="lbl"><code>fct_arr_monthly</code>, account A001 at selected months</p><div class="scroll"><table><tr><th>month_start</th><th>account_id</th><th>arr_usd</th></tr><tr><td>2025-03-01</td><td>A001</td><td>$0</td></tr><tr><td>2025-04-01</td><td>A001</td><td>$72,000</td></tr><tr><td>2025-09-01</td><td>A001</td><td>$72,000</td></tr><tr><td>2025-10-01</td><td>A001</td><td>$72,000</td></tr><tr><td>2026-03-01</td><td>A001</td><td>$72,000</td></tr><tr><td>2026-04-01</td><td>A001</td><td>$0</td></tr></table></div></div></template>
+<template id="step-5" data-title="Step 5 &middot; Explain movement"><div class="pane" data-tab="Monthly movement"><p class="lbl">How ARR moved each month, all accounts. Opening plus the four movements equals closing.</p><div class="scroll"><table><tr><th>Month</th><th>Opening</th><th>New</th><th>Expansion</th><th>Contraction</th><th>Churn</th><th>Closing</th></tr><tr><td>Feb 2025</td><td>$2,184,000</td><td class="p">+$426,000</td><td>$0</td><td>$0</td><td>$0</td><td><b>$2,610,000</b></td></tr><tr><td>Mar 2025</td><td>$2,610,000</td><td class="p">+$372,000</td><td>$0</td><td>$0</td><td>$0</td><td><b>$2,982,000</b></td></tr><tr><td>Apr 2025</td><td>$2,982,000</td><td class="p">+$72,000</td><td>$0</td><td>$0</td><td>$0</td><td><b>$3,054,000</b></td></tr><tr><td>May 2025</td><td>$3,054,000</td><td class="p">+$210,000</td><td>$0</td><td>$0</td><td>$0</td><td><b>$3,264,000</b></td></tr><tr><td>Jun 2025</td><td>$3,264,000</td><td>$0</td><td class="p">+$12,000</td><td>$0</td><td>$0</td><td><b>$3,276,000</b></td></tr><tr><td>Jul 2025</td><td>$3,276,000</td><td class="p">+$192,000</td><td class="p">+$42,000</td><td>$0</td><td>$0</td><td><b>$3,510,000</b></td></tr><tr><td>Aug 2025</td><td>$3,510,000</td><td class="p">+$348,000</td><td class="p">+$42,000</td><td class="m">&minus;$30,000</td><td>$0</td><td><b>$3,870,000</b></td></tr><tr><td>Sep 2025</td><td>$3,870,000</td><td class="p">+$240,000</td><td class="p">+$36,000</td><td class="m">&minus;$30,000</td><td>$0</td><td><b>$4,116,000</b></td></tr><tr><td>Oct 2025</td><td>$4,116,000</td><td class="p">+$114,000</td><td class="p">+$36,000</td><td>$0</td><td>$0</td><td><b>$4,266,000</b></td></tr><tr><td>Nov 2025</td><td>$4,266,000</td><td class="p">+$282,000</td><td>$0</td><td class="m">&minus;$12,000</td><td>$0</td><td><b>$4,536,000</b></td></tr><tr><td>Dec 2025</td><td>$4,536,000</td><td class="p">+$66,000</td><td class="p">+$12,000</td><td class="m">&minus;$18,000</td><td>$0</td><td><b>$4,596,000</b></td></tr><tr><td>Jan 2026</td><td>$4,596,000</td><td class="p">+$162,000</td><td class="p">+$18,000</td><td>$0</td><td class="m">&minus;$48,000</td><td><b>$4,728,000</b></td></tr><tr><td>Feb 2026</td><td>$4,728,000</td><td class="p">+$558,000</td><td class="p">+$24,000</td><td class="m">&minus;$6,000</td><td>$0</td><td><b>$5,304,000</b></td></tr><tr><td>Mar 2026</td><td>$5,304,000</td><td class="p">+$420,000</td><td class="p">+$12,000</td><td class="m">&minus;$12,000</td><td>$0</td><td><b>$5,724,000</b></td></tr><tr><td>Apr 2026</td><td>$5,724,000</td><td class="p">+$156,000</td><td>$0</td><td>$0</td><td class="m">&minus;$72,000</td><td><b>$5,808,000</b></td></tr><tr><td>May 2026</td><td>$5,808,000</td><td>$0</td><td class="p">+$30,000</td><td>$0</td><td>$0</td><td><b>$5,838,000</b></td></tr><tr><td>Jun 2026</td><td>$5,838,000</td><td class="p">+$276,000</td><td class="p">+$36,000</td><td>$0</td><td class="m">&minus;$186,000</td><td><b>$5,964,000</b></td></tr><tr><td>Jul 2026</td><td>$5,964,000</td><td class="p">+$210,000</td><td class="p">+$30,000</td><td class="m">&minus;$12,000</td><td class="m">&minus;$54,000</td><td><b>$6,138,000</b></td></tr><tr><td>Aug 2026</td><td>$6,138,000</td><td class="p">+$42,000</td><td class="p">+$36,000</td><td class="m">&minus;$18,000</td><td class="m">&minus;$120,000</td><td><b>$6,078,000</b></td></tr><tr><td>Sep 2026</td><td>$6,078,000</td><td class="p">+$378,000</td><td class="p">+$48,000</td><td class="m">&minus;$24,000</td><td class="m">&minus;$150,000</td><td><b>$6,330,000</b></td></tr><tr><td>Oct 2026</td><td>$6,330,000</td><td class="p">+$432,000</td><td class="p">+$18,000</td><td class="m">&minus;$12,000</td><td>$0</td><td><b>$6,768,000</b></td></tr><tr><td>Nov 2026</td><td>$6,768,000</td><td>$0</td><td class="p">+$6,000</td><td class="m">&minus;$6,000</td><td>$0</td><td><b>$6,768,000</b></td></tr></table></div></div><div class="pane" data-tab="By account"><p class="lbl">The 10 accounts behind the Sep 2026 movement: ARR went from $6,078,000 to $6,330,000.</p><div class="scroll"><table><tr><th>Movement</th><th>Account</th><th>Aug 2026</th><th>Sep 2026</th><th>Change</th></tr><tr><td>New</td><td>A021</td><td>$0</td><td>$120,000</td><td class="p">+$120,000</td></tr><tr><td>New</td><td>A027</td><td>$0</td><td>$96,000</td><td class="p">+$96,000</td></tr><tr><td>New</td><td>A045</td><td>$0</td><td>$42,000</td><td class="p">+$42,000</td></tr><tr><td>New</td><td>A073</td><td>$0</td><td>$120,000</td><td class="p">+$120,000</td></tr><tr><td>Expansion</td><td>A018</td><td>$72,000</td><td>$84,000</td><td class="p">+$12,000</td></tr><tr><td>Expansion</td><td>A055</td><td>$120,000</td><td>$156,000</td><td class="p">+$36,000</td></tr><tr><td>Contraction</td><td>A049</td><td>$72,000</td><td>$60,000</td><td class="m">&minus;$12,000</td></tr><tr><td>Contraction</td><td>A060</td><td>$96,000</td><td>$84,000</td><td class="m">&minus;$12,000</td></tr><tr><td>Churn</td><td>A003</td><td>$54,000</td><td>$0</td><td class="m">&minus;$54,000</td></tr><tr><td>Churn</td><td>A036</td><td>$96,000</td><td>$0</td><td class="m">&minus;$96,000</td></tr></table></div></div></template>
+<template id="step-6" data-title="Step 6 &middot; Reconcile old numbers"><div class="pane" data-tab="Sample output"><p class="lbl"><code>rpt_arr_reconciliation</code>, November 2026</p><div class="scroll"><table><tr><th>step</th><th>item</th><th>amount_usd</th></tr><tr><td>1</td><td>Sales view: everything signed and not expired</td><td>$7,698,000</td></tr><tr><td>2</td><td>Remove: signed but not yet started</td><td>&minus;$414,000</td></tr><tr><td>3</td><td>Finance view: revenue run-rate of everything live</td><td>$7,284,000</td></tr><tr><td>4</td><td>Remove: one-off professional services</td><td>&minus;$384,000</td></tr><tr><td>5</td><td>Remove: consumption credits</td><td>&minus;$132,000</td></tr><tr><td>6</td><td>Governed ARR: live recurring subscriptions</td><td>$6,768,000</td></tr></table></div></div></template>
+<template id="step-7" data-title="Step 7 &middot; Test it"><div class="pane" data-tab="Code"><p class="lbl"><code>tests/assert_bridge_ties_out.sql</code></p><pre>-- Opening plus all movements must equal closing.
+select * from {{ ref('fct_arr_bridge') }}
+where abs(opening_arr_usd + new_arr_usd + expansion_arr_usd + contraction_arr_usd
+          + churned_arr_usd - closing_arr_usd) &gt; 0.01</pre><p class="lbl"><code>tests/assert_contract_dates_are_whole_months.sql</code></p><pre>-- The ARR logic assumes lines start on the 1st and end on a month end.
+select * from {{ ref('stg_contract_lines') }}
+where end_date &lt; start_date
+   or extract(day from start_date) &lt;&gt; 1
+   or extract(day from {{ dbt.dateadd('day', 1, 'end_date') }}) &lt;&gt; 1</pre><p class="lbl"><code>tests/assert_no_repeated_contract_lines.sql</code></p><pre>-- The same line loaded twice under different IDs would double count ARR.
+select account_id, product_type, start_date, end_date
+from {{ ref('stg_contract_lines') }}
+group by 1, 2, 3, 4
+having count(*) &gt; 1</pre><p class="lbl"><code>tests/assert_one_row_per_account_month.sql</code></p><pre>select account_id, month_start
+from {{ ref('fct_arr_monthly') }}
+group by 1, 2
+having count(*) &gt; 1</pre><p class="lbl"><code>tests/assert_reconciliation_ties_out.sql</code></p><pre>-- Both legacy numbers must be fully explained by the adjustments.
+with r as (
+    select
+        sum(case when step in (1, 2) then amount_usd else 0 end) as sales_walk,
+        sum(case when step = 3 then amount_usd else 0 end) as finance,
+        sum(case when step in (3, 4, 5) then amount_usd else 0 end) as finance_walk,
+        sum(case when step = 6 then amount_usd else 0 end) as governed
+    from {{ ref('rpt_arr_reconciliation') }}
+)
+select * from r
+where abs(sales_walk - finance) &gt; 0.01 or abs(finance_walk - governed) &gt; 0.01</pre><p class="lbl"><code>models/schema.yml</code></p><pre>version: 2
+
+seeds:
+  - name: product_types
+    description: The one place that decides what counts as recurring.
+    columns:
+      - name: product_type
+        data_tests: [unique, not_null]
+      - name: is_recurring
+        data_tests: [not_null]
+
+models:
+  - name: stg_contract_lines
+    description: Typed contract lines (synthetic data).
+    columns:
+      - name: line_id
+        data_tests: [unique, not_null]
+      - name: account_id
+        data_tests: [not_null]
+      - name: product_type
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('product_types')
+                field: product_type
+      - name: contract_value_usd
+        data_tests: [not_null]
+  - name: fct_arr_monthly
+    description: &gt;
+      Governed ARR. Annualised value of recurring contract lines live in the month.
+      Excludes credits, professional services and signed-but-not-started contracts.
+    columns:
+      - name: month_start
+        data_tests: [not_null]
+      - name: arr_usd
+        data_tests: [not_null]
+  - name: fct_arr_bridge
+    description: Monthly ARR movement by type.
+    columns:
+      - name: month_start
+        data_tests: [unique, not_null]
+  - name: rpt_arr_reconciliation
+    description: Walk from the Sales number to the Finance number to governed ARR.</pre></div><div class="pane" data-tab="Sample output"><p class="lbl">Each test query run against <code>arr_demo.duckdb</code>: 18 passed, 0 failed. A test passes when it returns no rows.</p><div class="scroll"><table><tr><th>test</th><th>failing rows</th><th>result</th></tr><tr><td>not_null_fct_arr_bridge_month_start</td><td>0</td><td>PASS</td></tr><tr><td>not_null_fct_arr_monthly_arr_usd</td><td>0</td><td>PASS</td></tr><tr><td>not_null_fct_arr_monthly_month_start</td><td>0</td><td>PASS</td></tr><tr><td>not_null_product_types_is_recurring</td><td>0</td><td>PASS</td></tr><tr><td>not_null_product_types_product_type</td><td>0</td><td>PASS</td></tr><tr><td>not_null_stg_contract_lines_account_id</td><td>0</td><td>PASS</td></tr><tr><td>not_null_stg_contract_lines_contract_value_usd</td><td>0</td><td>PASS</td></tr><tr><td>not_null_stg_contract_lines_line_id</td><td>0</td><td>PASS</td></tr><tr><td>not_null_stg_contract_lines_product_type</td><td>0</td><td>PASS</td></tr><tr><td>relationships_stg_contract_lines_product_type</td><td>0</td><td>PASS</td></tr><tr><td>unique_fct_arr_bridge_month_start</td><td>0</td><td>PASS</td></tr><tr><td>unique_product_types_product_type</td><td>0</td><td>PASS</td></tr><tr><td>unique_stg_contract_lines_line_id</td><td>0</td><td>PASS</td></tr><tr><td>assert_bridge_ties_out</td><td>0</td><td>PASS</td></tr><tr><td>assert_contract_dates_are_whole_months</td><td>0</td><td>PASS</td></tr><tr><td>assert_no_repeated_contract_lines</td><td>0</td><td>PASS</td></tr><tr><td>assert_one_row_per_account_month</td><td>0</td><td>PASS</td></tr><tr><td>assert_reconciliation_ties_out</td><td>0</td><td>PASS</td></tr></table></div></div></template>
+<script>
+(function () {
+  var pop = document.getElementById('pop'), tabs = pop.querySelector('.tabs'), body = pop.querySelector('.db');
+  function open(n) {
+    var t = document.getElementById('step-' + n);
+    pop.querySelector('#pop-title').textContent = t.dataset.title;
+    tabs.textContent = '';
+    body.replaceChildren(t.content.cloneNode(true));
+    var panes = body.querySelectorAll('.pane');
+    function show(i) {
+      panes.forEach(function (p, j) { p.hidden = i !== j; });
+      tabs.querySelectorAll('button').forEach(function (b, j) { b.setAttribute('aria-selected', i === j); });
+      body.scrollTop = 0;
+    }
+    panes.forEach(function (p, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = p.dataset.tab;
+      b.onclick = function () { show(i); };
+      tabs.appendChild(b);
+    });
+    pop.showModal();
+    show(0);
+  }
+  document.querySelectorAll('.step').forEach(function (card, i) {
+    card.onclick = function () { open(i + 1); };
+    card.onkeydown = function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i + 1); }
+    };
+  });
+  pop.querySelector('.close').onclick = function () { pop.close(); };
+  pop.onclick = function (e) { if (e.target === pop) pop.close(); };
+})();
+</script>
